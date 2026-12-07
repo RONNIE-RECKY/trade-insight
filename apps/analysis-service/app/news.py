@@ -144,8 +144,10 @@ def _fetch_live_headlines() -> list[str]:
 
     to_date = datetime.now(timezone.utc).date()
     from_date = to_date - timedelta(days=2)
-    params = {"category": "forex", "token": key}
-    resp = httpx.get(FINNHUB_NEWS_URL, params=params, timeout=15)
+    # Key goes in Finnhub's auth header, not the URL, so it stays out of logs
+    # and proxies can inject it.
+    params = {"category": "forex"}
+    resp = httpx.get(FINNHUB_NEWS_URL, params=params, headers={"X-Finnhub-Token": key}, timeout=15)
     resp.raise_for_status()
     items = resp.json()
     return [item.get("headline", "") for item in items if item.get("headline")][:50]
