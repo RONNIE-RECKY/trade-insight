@@ -147,10 +147,10 @@ def _live_events(window_start: datetime, window_end: datetime) -> list[dict]:
     resp = httpx.get(
         "https://finnhub.io/api/v1/calendar/economic",
         params={
-            "token": key,
             "from": window_start.date().isoformat(),
             "to": window_end.date().isoformat(),
         },
+        headers={"X-Finnhub-Token": key},
         timeout=15,
     )
     resp.raise_for_status()
