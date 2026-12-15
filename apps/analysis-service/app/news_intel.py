@@ -65,7 +65,7 @@ _KNOWN_CPI_DATES_2026 = {
 # Approx PPI release days (usually the day after CPI; fixture path only).
 _KNOWN_PPI_DATES_2026 = {
     1: 14, 2: 12, 3: 12, 4: 13, 5: 13, 6: 11,
-    7: 15, 8: 13, 9: 12, 10: 14, 11: 13, 12: 11,
+    7: 15, 8: 13, 9: 12, 10: 14, 11: 13, 12: 15,
 }
 # Approx US retail sales days (mid-month; fixture path only).
 _KNOWN_RETAIL_DATES_2026 = {
